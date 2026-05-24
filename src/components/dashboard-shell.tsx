@@ -33,19 +33,3 @@ export function DashboardShell({
     </section>
   );
 }
-
-type DashboardCardProps = {
-  title: string;
-  value: string;
-  note: string;
-};
-
-export function DashboardCard({ title, value, note }: DashboardCardProps) {
-  return (
-    <article className="dashboard-card">
-      <p className="dashboard-card__title">{title}</p>
-      <strong>{value}</strong>
-      <span>{note}</span>
-    </article>
-  );
-}

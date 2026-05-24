@@ -5,7 +5,7 @@ export function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="site-shell site-footer__inner">
-        <p>&copy; {new Date().getFullYear()} {siteConfig.name}. Built for reuse.</p>
+        <p>&copy; {new Date().getFullYear()} {siteConfig.name}.</p>
 
         <nav className="footer-nav" aria-label="Footer navigation">
           {siteConfig.footerLinks.map((item) => (
@@ -14,6 +14,13 @@ export function SiteFooter() {
             </Link>
           ))}
         </nav>
+      </div>
+      <div className="site-shell footer-credit">
+        Site template created by{" "}
+        <a href={siteConfig.creator.url} target="_blank" rel="noreferrer">
+          {siteConfig.creator.name}
+        </a>
+        .
       </div>
     </footer>
   );
