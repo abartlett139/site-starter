@@ -153,22 +153,23 @@ The payload looks like this:
 }
 ```
 
-An example Cloudflare Worker is included at:
+A vendor-neutral Cloudflare Worker starter is included at:
 
 ```bash
 cloudflare/contact-worker.js
 ```
 
-That example sends email through Resend. Add these Worker environment variables
-in Cloudflare:
+Add your existing Cloudflare Worker email logic inside `sendContactEmail`.
+Keep private API keys, recipient emails, and email service configuration in
+Cloudflare Worker environment variables.
+
+For example, you may add this Worker environment variable in Cloudflare:
 
 ```bash
-RESEND_API_KEY=
-CONTACT_FROM_EMAIL=
 CONTACT_TO_EMAIL=
 ```
 
-Then deploy the Worker and paste its URL into `.env.local`:
+Then deploy the Worker and paste the Worker URL into `.env.local`:
 
 ```bash
 NEXT_PUBLIC_CONTACT_WORKER_URL=https://your-worker.your-subdomain.workers.dev

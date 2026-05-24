@@ -4,6 +4,20 @@ const corsHeaders = {
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 
+async function sendContactEmail({ name, email, phone, message, source }, env) {
+  // Add your Cloudflare Worker email logic here.
+  // Keep private API keys, recipient emails, and provider credentials in Worker
+  // environment variables, not in the Next.js frontend.
+  console.log("Contact form submission", {
+    to: env.CONTACT_TO_EMAIL,
+    name,
+    email,
+    phone,
+    message,
+    source,
+  });
+}
+
 const contactWorker = {
   async fetch(request, env) {
     if (request.method === "OPTIONS") {
@@ -31,31 +45,11 @@ const contactWorker = {
       );
     }
 
-    const response = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${env.RESEND_API_KEY}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from: env.CONTACT_FROM_EMAIL,
-        to: [env.CONTACT_TO_EMAIL],
-        reply_to: email,
-        subject: `Website contact from ${name}`,
-        text: [
-          `Name: ${name}`,
-          `Email: ${email}`,
-          `Phone: ${phone}`,
-          `Source: ${source}`,
-          "",
-          message,
-        ].join("\n"),
-      }),
-    });
-
-    if (!response.ok) {
+    try {
+      await sendContactEmail({ name, email, phone, message, source }, env);
+    } catch {
       return Response.json(
-        { error: "Email service failed" },
+        { error: "Email send failed" },
         { status: 502, headers: corsHeaders },
       );
     }
