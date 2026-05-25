@@ -26,29 +26,64 @@ attribution.
 - npm
 - A Supabase project when you want login to work
 
-## Create a Fresh Next.js Project
+## Use This Template
 
-If you are starting from scratch instead of cloning this template:
+There are two ways to use this template.
+
+### Option 1: Clone This Repository
+
+Use this option if this GitHub repository is the starter project you want to
+reuse.
+
+```bash
+git clone your-repo-url my-project
+cd my-project
+npm install
+npm run dev
+```
+
+This repository already has Next.js, Supabase, the app routes, components, and
+styles set up.
+
+### Option 2: Create a New Next.js Project First
+
+Use this option if you want to create a fresh Next.js app and then copy this
+template into it.
+
+Create the Next.js project:
 
 ```bash
 npx create-next-app@latest my-project
 cd my-project
 ```
 
-Then install Supabase:
+Install Supabase:
 
 ```bash
 npm install @supabase/supabase-js
 ```
 
-This repository already has Next.js and Supabase installed, so cloned copies can
-start with:
+Then copy these folders and files from this template into the new project,
+overwriting the files created by `create-next-app` when prompted:
+
+```text
+src/app
+src/components
+src/lib
+cloudflare
+.env.example
+README.md
+```
+
+After copying the files, run:
 
 ```bash
-npm install
+npm run dev
 ```
 
 ## Run Locally
+
+After cloning this template or copying it into a fresh Next.js project, run:
 
 ```bash
 npm run dev
